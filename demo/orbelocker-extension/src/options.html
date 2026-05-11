@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../assets/orb-locker-brand.png"
+    />
+    <title>Settings</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        margin: 0;
+        padding: 24px 16px;
+        background: #020617;
+        color: #e5e7eb;
+        min-height: 100vh;
+        box-sizing: border-box;
+      }
+      .page {
+        max-width: 900px;
+        margin: 0;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: #9ca3af;
+      }
+      .toggle-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+      .header-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .header-brand .logo-img {
+        height: 48px;
+        width: auto;
+        display: block;
+      }
+      .header .subtitle {
+        color: #9ca3af;
+        font-size: 13px;
+        margin: 0;
+      }
+      .layout {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .section {
+        background: #020617;
+        border-radius: 12px;
+        border: 1px solid #1f2937;
+        padding: 12px 14px;
+      }
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 8px;
+      }
+      .section-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .section-description {
+        font-size: 12px;
+        color: #9ca3af;
+      }
+      .profiles {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .profile-card {
+        flex: 1;
+        min-width: 180px;
+        background: #020617;
+        border-radius: 10px;
+        border: 1px solid #1f2937;
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: border-color 0.12s ease, box-shadow 0.12s ease,
+          background 0.12s ease;
+      }
+      .profile-card.selected[data-profile-id="restricted"] {
+        border-color: rgba(22, 163, 74, 0.6);
+        box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.3);
+        background: rgba(22, 163, 74, 0.2);
+      }
+      .profile-card.selected[data-profile-id="balanced"] {
+        border-color: rgba(217, 119, 6, 0.6);
+        box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.3);
+        background: rgba(217, 119, 6, 0.2);
+      }
+      .profile-card.selected[data-profile-id="degens"] {
+        border-color: rgba(220, 38, 38, 0.6);
+        box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.3);
+        background: rgba(220, 38, 38, 0.2);
+      }
+      .profile-card h2 {
+        font-size: 14px;
+        margin: 0 0 4px;
+      }
+      .profile-card p {
+        font-size: 12px;
+        margin: 0 0 8px;
+        color: #9ca3af;
+      }
+      .profile-card button {
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        background: #2563eb;
+        color: #f9fafb;
+      }
+      .default-settings-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid #374151;
+        cursor: pointer;
+        background: transparent;
+        color: #9ca3af;
+        flex-shrink: 0;
+      }
+      .default-settings-btn:hover {
+        background: #1f2937;
+        color: #e5e7eb;
+      }
+      .sliders {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .slider-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .slider-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+      }
+      .slider-value {
+        color: #9ca3af;
+        font-variant-numeric: tabular-nums;
+      }
+      input[type="range"] {
+        width: 100%;
+      }
+      .banned-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .banned-controls input[type="text"],
+      .banned-controls input[type="number"] {
+        background: #020617;
+        border-radius: 999px;
+        border: 1px solid #1f2937;
+        padding: 4px 10px;
+        font-size: 12px;
+        color: #e5e7eb;
+        min-width: 180px;
+      }
+      .banned-controls button {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        background: #dc2626;
+        color: #f9fafb;
+      }
+      .banned-list {
+        margin-top: 8px;
+        border-top: 1px solid #1f2937;
+        padding-top: 6px;
+        max-height: 160px;
+        overflow-y: auto;
+      }
+      .banned-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        padding: 4px 0;
+      }
+      .banned-item button {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        background: #374151;
+        color: #e5e7eb;
+      }
+      #status {
+        font-size: 12px;
+        color: #9ca3af;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="header">
+        <div class="header-brand">
+          <img class="logo-img" src="../assets/orb-locker-brand.png" alt="OrbLocker" />
+          <p class="subtitle">Agentic Wallet Protection</p>
+        </div>
+        <h1>Settings</h1>
+      </div>
+      <label class="toggle-row" title="OrbLocker on or off">
+        <input type="checkbox" id="orbelocker-toggle" checked />
+        <span>OrbLocker on / off</span>
+      </label>
+      <div class="linked-wallet-row" style="font-size: 13px; color: #9ca3af; margin-bottom: 16px;">
+        <strong style="color: #e5e7eb;">Protecting:</strong> <span id="linked-wallet-names">—</span>
+        <div style="font-size: 11px; margin-top: 2px;">Connect wallet in the extension popup on a dapp page to link.</div>
+      </div>
+      <div class="layout">
+      <section class="section" aria-labelledby="profiles-heading">
+        <div class="section-header">
+          <div>
+            <div id="profiles-heading" class="section-title">
+              Protection profiles
+            </div>
+            <p class="section-description">
+              Choose a base protection style; you can fine-tune behaviour below.
+            </p>
+          </div>
+        </div>
+        <div class="profiles">
+          <div class="profile-card" data-profile-id="restricted">
+            <h2>Restricted</h2>
+            <p>Maximum safety, more friction. Blocks most risky actions.</p>
+            <button type="button">Use this</button>
+          </div>
+          <div class="profile-card" data-profile-id="balanced">
+            <h2>Balanced</h2>
+            <p>Recommended default. Blocks critical, warns on high risk.</p>
+            <button type="button">Use this</button>
+          </div>
+          <div class="profile-card" data-profile-id="degens">
+            <h2>Degens Only</h2>
+            <p>Less friction, more risk. Ideal for power users.</p>
+            <button type="button">Use this</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tuning-heading">
+        <div class="section-header">
+          <div>
+            <div id="tuning-heading" class="section-title">
+              Profile tuning
+            </div>
+            <p class="section-description">
+              Control how strict OrbLocker is for the currently selected profile.
+            </p>
+          </div>
+          <button type="button" id="default-settings-btn" class="default-settings-btn">Default settings</button>
+        </div>
+        <div class="sliders">
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Risk sensitivity</span>
+              <span id="risk-sensitivity-value" class="slider-value"></span>
+            </div>
+            <input
+              id="risk-sensitivity"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+            />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Large transaction threshold (% of wallet)</span>
+              <span id="large-tx-pct-value" class="slider-value"></span>
+            </div>
+            <input
+              id="large-tx-pct"
+              type="range"
+              min="5"
+              max="100"
+              step="5"
+            />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Large transaction threshold (USD)</span>
+              <span id="large-tx-usd-value" class="slider-value"></span>
+            </div>
+            <input
+              id="large-tx-usd"
+              type="range"
+              min="10"
+              max="10000"
+              step="10"
+            />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>New dapp strictness</span>
+              <span id="new-dapp-strictness-value" class="slider-value"></span>
+            </div>
+            <input
+              id="new-dapp-strictness"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+            />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Approval strictness</span>
+              <span
+                id="approval-strictness-value"
+                class="slider-value"
+              ></span>
+            </div>
+            <input
+              id="approval-strictness"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="banned-heading">
+        <div class="section-header">
+          <div>
+            <div id="banned-heading" class="section-title">Banned wallets</div>
+            <p class="section-description">
+              Block specific wallets or auto-block wallets that appear too new.
+            </p>
+          </div>
+        </div>
+        <div class="banned-controls">
+          <input
+            id="banned-address-input"
+            type="text"
+            placeholder="Add wallet address to ban (0x…)"
+          />
+          <button id="add-banned-address" type="button">Ban address</button>
+        </div>
+        <div class="banned-controls">
+          <label style="font-size: 12px; color: #9ca3af">
+            Block wallets younger than
+            <input
+              id="min-wallet-age-days"
+              type="number"
+              min="0"
+              max="3650"
+            />
+            days
+          </label>
+        </div>
+        <div id="banned-wallets-list" class="banned-list"></div>
+      </section>
+
+      <div id="status"></div>
+    </div>
+    </div>
+    <script type="module" src="../dist/options.js"></script>
+  </body>
+</html>
+
